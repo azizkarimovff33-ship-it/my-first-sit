@@ -1,0 +1,170 @@
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(to bottom, #1f1f26, #2c2c34);
+    font-family: 'Arial', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+.container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 120px;
+}
+
+/* ===== ЛАМПА ===== */
+.lamp-wrapper {
+    position: relative;
+    width: 200px;
+    height: 300px;
+}
+
+.lamp-head {
+    width: 140px;
+    height: 70px;
+    background: #444;
+    border-radius: 70px 70px 0 0;
+    margin: 0 auto;
+    transition: 0.4s;
+}
+
+.lamp-stand {
+    width: 12px;
+    height: 140px;
+    background: #666;
+    margin: 0 auto;
+}
+
+.lamp-base {
+    width: 120px;
+    height: 15px;
+    background: #666;
+    margin: 0 auto;
+    border-radius: 10px;
+}
+
+.lamp-string {
+    width: 2px;
+    height: 60px;
+    background: #aaa;
+    position: absolute;
+    right: 55px;
+    top: 60px;
+    cursor: pointer;
+    transform-origin: top;
+}
+
+.pull-ball {
+    width: 12px;
+    height: 12px;
+    background: #c98b2e;
+    border-radius: 50%;
+    position: absolute;
+    bottom: -12px;
+    left: -5px;
+}
+
+/* Свет */
+.light-glow {
+    position: absolute;
+    top: 40px;
+    left: -120px;
+    width: 450px;
+    height: 320px;
+    background: radial-gradient(circle at top, rgba(255,220,120,0.5), transparent 70%);
+    filter: blur(40px);
+    opacity: 0;
+    transition: 0.5s;
+}
+
+/* Меню */
+.menu-card {
+    width: 320px;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    backdrop-filter: blur(12px);
+    opacity: 0.1;
+    transition: 0.5s;
+}
+
+.menu-btn {
+    display: block;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: bold;
+    background: linear-gradient(45deg, #c98b2e, #ffd700);
+    color: white;
+    box-shadow: 0 4px 12px rgba(255, 215, 0, 0.4);
+    transition: 0.3s;
+}
+
+.menu-btn:hover {
+    transform: scale(1.05);
+}
+
+/* ===== ВКЛЮЧЕНО ===== */
+.lamp-wrapper.active .light-glow {
+    opacity: 1;
+}
+
+.lamp-wrapper.active .lamp-head {
+    background: #fff8c6;
+    box-shadow: 0 0 40px rgba(255,220,120,0.8);
+}
+
+.lamp-wrapper.active ~ .menu-card,
+.lamp-wrapper.active .menu-card {
+    opacity: 1;
+    box-shadow: 0 0 60px rgba(255,220,120,0.4);
+}
+
+/* Анимация шнура */
+@keyframes swing {
+    0% { transform: rotate(0deg); }
+    25% { transform: rotate(15deg); }
+    50% { transform: rotate(-10deg); }
+    75% { transform: rotate(5deg); }
+    100% { transform: rotate(0deg); }
+}
+
+.lamp-wrapper.active .lamp-string {
+    animation: swing 0.6s ease;
+}
+
+/* Страницы */
+.page {
+    text-align: center;
+}
+
+input, select, button {
+    padding: 10px;
+    margin: 10px;
+    border-radius: 8px;
+    border: none;
+}
+
+button {
+    background: linear-gradient(45deg, #c98b2e, #ffd700);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.result {
+    margin-top: 20px;
+    font-size: 1.2em;
+    color: gold;
+}
+
+.back {
+    display: block;
+    margin-top: 20px;
+    color: gold;
+    text-decoration: none;
+}

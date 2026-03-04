@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Lamp Menu{% endblock %}
+
+{% block content %}
+<div class="container">
+
+    <div class="lamp-wrapper" id="lamp-wrapper">
+        <div class="lamp">
+            <div class="lamp-head"></div>
+            <div class="lamp-stand"></div>
+            <div class="lamp-base"></div>
+
+            <div class="lamp-string" id="lamp-string">
+                <span class="pull-ball"></span>
+            </div>
+        </div>
+        <div class="light-glow"></div>
+    </div>
+
+    <div class="menu-card">
+        <h2>Меню</h2>
+        <a href="/bmi" class="menu-btn">ИМТ</a>
+        <a href="/convert" class="menu-btn">Конвертер</a>
+    </div>
+
+</div>
+
+<script>
+    const lampString = document.getElementById('lamp-string');
+    const lampWrapper = document.getElementById('lamp-wrapper');
+    let lampOn = false;
+
+    lampString.addEventListener('click', () => {
+        lampOn = !lampOn;
+        lampWrapper.classList.toggle('active', lampOn);
+    });
+</script>
+{% endblock %}
